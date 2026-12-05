@@ -2,6 +2,8 @@
 
 Let deterministic checks decide whether a payment matches; let AI explain exceptions. This independent tutorial uses synthetic data and a read-only reconciliation model. No production payments or refunds are made. The optional explanation step calls OpenRouter using synthetic fixtures only.
 
+Project website: https://agenticfinancehq.com. Illustrated case study: https://agenticfinancehq.com/work/payment-reconciliation. Build write-up: https://www.stripecommunity.com/public/clubs/stablecoins/forum/boards/stablecoins-jzt/posts/how-to-build-ai-powered-payment-workflows-with-stripe-and-mongodb-0bro3r6s89.
+
 ## Run locally
 Node.js 20+, npm. Run `npm install`, `npm test`, and `npm run reconcile`. Expected rows: o1 MATCHED 0, o2 REVIEW 50 (stale order price), o3 MATCHED 0, o4 HOLD null, o5 HOLD null (currency mismatch). The separate synthetic refund test yields 7500 gross, 2500 refunded, 5000 net before fees in USD cents. Pending refunds are excluded and duplicate IDs counted once. MATCHED refers to the original payment, not the post-refund net balance.
 

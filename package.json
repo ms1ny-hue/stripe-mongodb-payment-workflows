@@ -1,0 +1,1 @@
+{"name":"stripe-mongodb-payment-workflows","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node --test","reconcile":"node reconcile.mjs","atlas":"node atlas.mjs","webhook":"node server.mjs"},"dependencies":{"express":"^5.1.0","mongodb":"^6.0.0","stripe":"^18.0.0"},"devDependencies":{"mingo":"^6.6.0"}}

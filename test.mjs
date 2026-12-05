@@ -34,3 +34,21 @@ test('sandbox event refreshes current snapshot and reconciles; repeat delivery s
  assert.equal(await recordSandboxPayment({...event,livemode:true},stripe,snapshots,events),false);
  assert.equal(reads,2);
 });
+test('offline explanations preserve deterministic status and cite fixture evidence',async()=>{
+ const {cases,explain}=await import('./explain.mjs');
+ const cs=cases();assert.deepEqual(cs.map(c=>c.row.id),['o2','o4','o5']);
+ const result=await explain(cs[0],{fetcher:()=>{throw Error('must not call network')}});
+ assert.equal(result.status,'REVIEW');assert.equal(result.difference,50);assert.deepEqual(result.noteIds,['n1']);
+});
+test('OpenRouter path sends synthetic data, rejects invented evidence and ignores model status',async()=>{
+ const {cases,explain}=await import('./explain.mjs');const c=cases()[0];
+ const response=payload=>({ok:true,json:async()=>({choices:[{message:{content:JSON.stringify(payload)}}]})});
+ const valid={likelyCause:'Possible stale cart',nextStep:'Review order',noteIds:['n1'],status:'MATCHED'};
+ const result=await explain(c,{key:'mock',fetcher:async(url,opts)=>{
+  assert.equal(url,'https://openrouter.ai/api/v1/chat/completions');
+  const body=JSON.parse(opts.body);assert.match(body.messages[1].content,/o2/);assert.doesNotMatch(body.messages[1].content,/demo-b/);
+  return response(valid);
+ }});
+ assert.equal(result.status,'REVIEW');assert.equal(result.difference,50);
+ await assert.rejects(explain(c,{key:'mock',fetcher:async()=>response({...valid,noteIds:['n3']})}),/Invalid explanation/);
+});

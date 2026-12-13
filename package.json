@@ -3,12 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {"node": ">=22.9"},
   "scripts": {
     "test": "node --test",
     "reconcile": "node reconcile.mjs",
-    "atlas": "node atlas.mjs",
-    "webhook": "node server.mjs",
-    "explain": "node explain.mjs"
+    "atlas": "node --env-file-if-exists=.env atlas.mjs",
+    "webhook": "node --env-file-if-exists=.env server.mjs",
+    "explain": "node --env-file-if-exists=.env explain.mjs"
   },
   "dependencies": {
     "express": "^5.1.0",

@@ -6,6 +6,8 @@ Rules decide whether a payment matches its order. AI only explains the exception
 
 Built by [Agentic Finance HQ](https://agenticfinancehq.com). Illustrated case study: https://agenticfinancehq.com/work/payment-reconciliation
 
+[Original Stripe Stablecoins Community walkthrough](https://www.stripecommunity.com/public/clubs/stablecoins/forum/boards/stablecoins-jzt/posts/how-to-build-ai-powered-payment-workflows-with-stripe-and-mongodb-0bro3r6s89)
+
 ## What it does
 - **Reconciles** orders against Stripe PaymentIntents and Refunds: `MATCHED`, `PARTIALLY_REFUNDED`, `REFUNDED`, `REVIEW` or `HOLD`.
 - **Counts refunds correctly:** a refund webhook retry is counted once, and pending or failed refunds never reduce the net.

@@ -14,7 +14,7 @@
   "dependencies": {
     "express": "^5.1.0",
     "mongodb": "^6.0.0",
-    "stripe": "^18.0.0"
+    "stripe": "^23.4.0"
   },
   "devDependencies": {
     "mingo": "^6.6.0"

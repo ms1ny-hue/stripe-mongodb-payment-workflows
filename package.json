@@ -17,6 +17,6 @@
     "stripe": "^18.0.0"
   },
   "devDependencies": {
-    "mingo": "^6.6.0"
+    "mingo": "^7.2.8"
   }
 }
